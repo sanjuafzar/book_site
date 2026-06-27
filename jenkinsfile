@@ -1,0 +1,41 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/sanjuafzar/book_site.git'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t zoople/book-site:latest .'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'echo Build successful'
+            }
+        }
+
+        stage('Docker Login') {
+            steps {
+                sh 'docker login'
+            }
+        }
+
+        stage('Push Docker Image') {
+            steps {
+                sh 'docker push zoople/book-site:latest'
+            }
+        }
+
+        stage('Deploy with Ansible') {
+            steps {
+                sh 'ansible-playbook -i ansible/inventory.ini ansible/playbook.yml'
+            }
+        }
+    }
+}

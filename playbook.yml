@@ -1,0 +1,8 @@
+- name: Pull Docker image
+  shell: docker pull zoople/book-site:latest
+
+- name: Remove old container
+  shell: docker rm -f book-site || true
+
+- name: Run container
+  shell: docker run -d -p 80:80 --name book-site zoople/book-site:latest
